@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUSTME — Rust в Minecraft</title>
+
+<style>
+:root {
+  --red: #e33232;
+  --bg: #0b0d10;
+  --panel: #171a20;
+  --muted: #a4a8b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101216;
+  border-bottom: 1px solid #292b30;
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn {
+  background: var(--red);
+  padding: 15px 28px;
+  border-radius: 6px;
+}
+
+.btn:hover {
+  background: #ff4949;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #e3323260;
+}
+
+.hero {
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      #68202055,
+      transparent 55%
+    ),
+    linear-gradient(130deg, #111419, #08090b);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.subtitle {
+  color: var(--red);
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(45px, 7vw, 90px);
+  line-height: 1;
+  margin: 20px 0;
+  font-weight: 900;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.secondary {
+  background: #272b32;
+  padding: 15px 28px;
+  border-radius: 6px;
+}
+
+.secondary:hover {
+  background: #393e47;
+}
+
+.glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  right: 7%;
+  top: 14%;
+  border-radius: 50%;
+  background: #c9212130;
+  filter: blur(85px);
+  animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: .3;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+section {
+  padding: 75px 9%;
+}
+
+.section-title {
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat {
+  background: var(--panel);
+  padding: 30px;
+  border: 1px solid #292d34;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat h2 {
+  font-size: 40px;
+  color: var(--red);
+  margin: 0 0 10px;
+}
+
+.stat p {
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #292d34;
+  border-radius: 12px;
+  padding: 30px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--red);
+  box-shadow: 0 12px 35px #0007;
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 24px;
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #70e49c;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: #70e49c;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #70e49c;
+}
+
+.server {
+  background: #15181d;
+  padding: 35px;
+  border-radius: 12px;
+  border: 1px solid #30343b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.server h3 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.server p {
+  color: var(--muted);
+}
+
+.ip {
+  color: var(--red);
+  font-weight: bold;
+}
+
+footer {
+  padding: 35px;
+  text-align: center;
+  background: #101216;
+  color: #777;
+  border-top: 1px solid #25282d;
+}
+
+@media (max-width: 800px) {
+  header {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 80px 6%;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .stats,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RUST<span>ME</span></div>
+
+  <nav>
+    <a href="#home">Главная</a>
+    <a href="#modes">Режимы</a>
+    <a href="#servers">Сервера</a>
+    <a href="#news">Новости</a>
+  </nav>
+
+  <button class="btn" onclick="joinServer()">
+    НАЧАТЬ ИГРАТЬ
+  </button>
+</header>
+
+<div class="hero" id="home">
+  <div class="glow"></div>
+
+  <div class="hero-content">
+    <div class="subtitle">
+      ВЫЖИВАНИЕ НА НОВОМ УРОВНЕ
+    </div>
+
+    <h1>RUST <span>ME</span></h1>
+
+    <p>
+      Погрузись в мир Rust прямо в Minecraft!
+      Строй базы, собирай ресурсы,
+      сражайся с другими игроками
+      и стань сильнейшим на сервере.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn" onclick="joinServer()">
+        ИГРАТЬ СЕЙЧАС
+      </button>
+
+      <button class="secondary"
+        onclick="document.getElementById('modes').scrollIntoView()">
+        УЗНАТЬ БОЛЬШЕ
+      </button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2 class="section-title">
+    НАША <span>СТАТИСТИКА</span>
+  </h2>
+
+  <div class="stats">
+    <div class="stat">
+      <h2 id="online">—</h2>
+      <p>Игроков онлайн</p>
+    </div>
+
+    <div class="stat">
+      <h2>24/7</h2>
+      <p>Доступность проекта</p>
+    </div>
+
+    <div class="stat">
+      <h2>3</h2>
+      <p>Игровых режима</p>
+    </div>
+  </div>
+</section>
+
+<section id="modes">
+  <h2 class="section-title">
+    ИГРОВЫЕ <span>РЕЖИМЫ</span>
+  </h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">⚔️</div>
+      <h3>CLASSIC</h3>
+      <p>
+        Классическое выживание.
+        Добывай ресурсы, строй базу,
+        исследуй карту и участвуй в PvP.
+      </p>
+      <button class="btn" onclick="joinServer()">
+        ИГРАТЬ
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <h3>UNLIMITED</h3>
+      <p>
+        Ускоренное развитие, больше
+        ресурсов и масштабные сражения
+        между кланами.
+      </p>
+      <button class="btn" onclick="joinServer()">
+        ИГРАТЬ
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>ARENA</h3>
+      <p>
+        Тренируй свою стрельбу,
+        улучшай навыки PvP
+        и соревнуйся с другими игроками.
+      </p>
+      <button class="btn" onclick="joinServer()">
+        ИГРАТЬ
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="servers">
+  <h2 class="section-title">
+    НАШИ <span>СЕРВЕРА</span>
+  </h2>
+
+  <div class="server">
+    <div>
+      <div class="status">
+        <span class="dot"></span>
+        ИГРОВОЙ СЕРВЕР
+      </div>
+
+      <h3>RUSTME — Minecraft Rust</h3>
+
+      <p>
+        IP:
+        <span class="ip" id="serverIp">
+          УКАЖИ_IP_СЕРВЕРА
+        </span>
+      </p>
+    </div>
+
+    <button class="btn" onclick="copyIP()">
+      СКОПИРОВАТЬ IP
+    </button>
+  </div>
+</section>
+
+<section id="news">
+  <h2 class="section-title">
+    ПОСЛЕДНИЕ <span>НОВОСТИ</span>
+  </h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🚀</div>
+      <h3>Добро пожаловать!</h3>
+      <p>
+        Следи за обновлениями проекта
+        и новостями игровых серверов.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🏗️</div>
+      <h3>Строительство</h3>
+      <p>
+        Создавай укреплённые базы
+        и защищай свои ресурсы.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🏆</div>
+      <h3>Клановые войны</h3>
+      <p>
+        Объединяйся с друзьями
+        и участвуй в командных битвах.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 RUSTME — Фанатский макет сайта.
+</footer>
+
+<script>
+const SERVER_IP = "УКАЖИ_IP_СЕРВЕРА";
+
+document.getElementById("serverIp").textContent =
+  SERVER_IP;
+
+function joinServer() {
+  document.getElementById("servers")
+    .scrollIntoView({
+      behavior: "smooth"
+    });
+}
+
+async function copyIP() {
+  if (SERVER_IP === "УКАЖИ_IP_СЕРВЕРА") {
+    alert("Сначала укажи IP сервера в коде!");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(SERVER_IP);
+    alert("IP сервера скопирован!");
+  } catch (error) {
+    prompt("Скопируй IP сервера:", SERVER_IP);
+  }
+}
+
+// Здесь можно подключить API настоящего онлайна.
+document.getElementById("online").textContent = "—";
+
+// Анимация появления карточек
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = "1";
+        entry.target.style.transform =
+          "translateY(0)";
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+
+document.querySelectorAll(".card, .stat")
+  .forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    card.style.transition =
+      "opacity .7s, transform .7s";
+
+    observer.observe(card);
+  });
+</script>
+
+</body>
+</html>
+
+
+
